@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Калькулятор возврата НДФЛ 2026 | НейроБухгалтерия</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f7f6f2;color:#1a1a18;line-height:1.5}
+.page{max-width:680px;margin:0 auto;padding:2rem 1rem}
+
+/* hero */
+.hero{text-align:center;padding:2.5rem 1rem 2rem;margin-bottom:1.5rem}
+.hero-tag{display:inline-block;background:#EAF3DE;color:#3B6D11;font-size:12px;font-weight:600;padding:4px 14px;border-radius:20px;margin-bottom:1rem;letter-spacing:.04em}
+.hero h1{font-size:24px;font-weight:600;line-height:1.3;margin-bottom:.75rem;color:#1a1a18}
+.hero p{font-size:15px;color:#666;max-width:480px;margin:0 auto}
+
+/* section title */
+.stitle{font-size:11px;font-weight:600;color:#3B6D11;text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.25rem}
+
+/* cards */
+.card{background:#fff;border:1px solid #e8e6e0;border-radius:14px;padding:1.25rem;margin-bottom:10px}
+.card-head{font-size:13px;font-weight:600;color:#666;margin-bottom:1rem;padding-bottom:.6rem;border-bottom:1px solid #e8e6e0}
+
+/* rows */
+.row{display:grid;grid-template-columns:1fr 148px;align-items:start;gap:12px;margin-bottom:12px}
+.row:last-child{margin-bottom:0}
+.row-label{font-size:14px;color:#1a1a18;padding-top:5px}
+.row-sub{font-size:12px;color:#888;margin-top:2px}
+.row-tip{font-size:11px;color:#185FA5;background:#E6F1FB;padding:2px 8px;border-radius:8px;display:inline-block;margin-top:5px}
+.tip-simple{background:#FAEEDA;color:#854F0B;}
+
+/* input */
+.amt-input{width:100%;padding:7px 10px;font-size:14px;border:1px solid #d0cec8;border-radius:10px;background:#fff;color:#1a1a18;text-align:right;font-family:inherit;outline:none}
+.amt-input:focus{border-color:#97C459}
+
+/* toggle */
+.toggle-wrap{display:flex;border:1px solid #d0cec8;border-radius:20px;overflow:hidden;width:fit-content;margin-bottom:.75rem}
+.tog-btn{padding:6px 20px;font-size:13px;border:none;background:transparent;color:#666;cursor:pointer;font-family:inherit;transition:all .15s}
+.tog-btn.active{background:#EAF3DE;color:#27500A;font-weight:600}
+
+/* year */
+.year-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1.25rem}
+.year-btn{padding:5px 16px;font-size:13px;border:1px solid #d0cec8;border-radius:20px;background:transparent;color:#666;cursor:pointer;font-family:inherit;transition:all .15s}
+.year-btn.active{background:#EAF3DE;border-color:#97C459;color:#27500A;font-weight:600}
+
+/* income */
+.inc-label{font-size:13px;color:#666;display:flex;justify-content:space-between;margin-bottom:.4rem}
+.inc-hint{font-size:11px;color:#888}
+.inc-input{width:100%;padding:9px 14px;font-size:17px;border:1px solid #d0cec8;border-radius:10px;background:#fff;color:#1a1a18;font-family:inherit;outline:none;margin-bottom:.4rem}
+.inc-input:focus{border-color:#97C459}
+
+/* rate pill */
+.rate-pill{display:inline-flex;align-items:center;gap:10px;background:#EAF3DE;border-radius:20px;padding:7px 16px;margin-bottom:1.5rem}
+.rate-pct{font-size:20px;font-weight:700;color:#3B6D11}
+.rate-txt{font-size:13px;color:#3B6D11}
+
+/* family hint */
+.family-hint{background:#E6F1FB;border-radius:8px;padding:8px 12px;font-size:12px;color:#185FA5;line-height:1.5;margin-bottom:.75rem}
+
+/* results */
+.res-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.res-item{background:#f7f6f2;border:1px solid #e8e6e0;border-radius:10px;padding:.9rem 1rem}
+.res-item .rl{font-size:12px;color:#888;margin-bottom:.3rem}
+.res-item .rv{font-size:18px;font-weight:600;color:#1a1a18}
+.result-box{background:#f0ede6;border-radius:14px;padding:1.25rem;margin-top:1rem}
+.res-total{background:#EAF3DE;border-radius:10px;padding:1rem;margin-bottom:0}
+.res-total .rl{font-size:13px;color:#3B6D11;margin-bottom:.3rem}
+.res-total .rv{font-size:28px;font-weight:700;color:#27500A}
+.warn{font-size:12px;color:#854F0B;background:#FAEEDA;border-radius:10px;padding:.65rem .9rem;margin-top:.75rem}
+.note{font-size:12px;color:#888;margin-top:.75rem;line-height:1.5}
+
+/* fast cards */
+.fast-card{display:flex;align-items:flex-start;gap:14px;padding:1rem 1.25rem;background:#fff;border:1px solid #e8e6e0;border-radius:14px;margin-bottom:10px;text-decoration:none;transition:border-color .15s}
+.fast-card:hover{border-color:#97C459}
+.fast-icon{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0}
+.ic-green{background:#EAF3DE;color:#3B6D11}
+.ic-blue{background:#E6F1FB;color:#185FA5}
+.ft{font-size:14px;font-weight:600;color:#1a1a18;margin-bottom:3px}
+.fs{font-size:12px;color:#666;line-height:1.5}
+.fl{font-size:11px;color:#3B6D11;margin-top:5px}
+.fl-b{color:#185FA5}
+.tag{display:inline-block;background:#EAF3DE;color:#3B6D11;font-size:11px;padding:2px 8px;border-radius:10px;margin-right:4px;margin-top:4px}
+.tag-b{background:#E6F1FB;color:#185FA5}
+
+/* tip amber */
+.tip-amber{padding:.9rem 1.25rem;background:#FAEEDA;border-radius:14px;margin-top:1rem;font-size:13px;color:#854F0B;line-height:1.6}
+
+/* brand */
+.brand{text-align:center;padding:2rem 1rem 1rem;border-top:1px solid #e8e6e0;margin-top:2rem}
+.brand p{font-size:13px;color:#888;margin-bottom:.75rem}
+.brand a{display:inline-block;background:#639922;color:#fff;font-size:14px;font-weight:600;padding:9px 24px;border-radius:20px;text-decoration:none}
+.brand a:hover{background:#3B6D11}
+
+.divider{height:1px;background:#e8e6e0;margin:2rem 0}
+h3{font-size:15px;font-weight:600;color:#1a1a18;margin-bottom:1rem}
+.calc-btn{width:100%;padding:.85rem;background:#639922;color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;margin-top:.75rem;font-family:inherit;letter-spacing:.01em;}
+.calc-btn:hover{background:#4e7a1a;}
+.cat-details{margin-top:6px;}
+.cat-details>summary{font-size:11px;color:#639922;cursor:pointer;user-select:none;list-style:none;display:inline;}
+.cat-details>summary::-webkit-details-marker{display:none;}
+.cat-details[open]>summary{color:#27500A;}
+.cat-info{font-size:11px;color:#555;margin-top:6px;line-height:1.6;background:#f7f6f2;border-radius:8px;padding:8px 12px;}
+.cat-info strong{color:#1a1a18;}
+.cat-info ul{margin:4px 0 2px 0;padding-left:14px;}
+.cat-info li{margin:1px 0;}
+.cat-info .ci-warn{color:#854F0B;background:#FAEEDA;border-radius:6px;padding:3px 7px;display:inline-block;margin-top:4px;font-size:10px;}
+.add-child-btn{background:none;border:1px dashed #97C459;color:#639922;border-radius:8px;padding:5px 14px;font-size:12px;cursor:pointer;margin-top:.4rem;font-family:inherit;width:100%;}
+.add-child-btn:hover{background:#EAF3DE;}
+.child-row{display:flex;justify-content:space-between;align-items:center;padding:.4rem 0;border-bottom:1px solid #f0ede6;}
+.child-row:last-child{border-bottom:none;}
+.child-lbl{font-size:13px;color:#555;min-width:80px;}
+.child-rm{background:none;border:none;color:#aaa;font-size:16px;cursor:pointer;padding:0 4px;line-height:1;}
+.child-rm:hover{color:#c0392b;}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="hero">
+  <div class="hero-tag">Обновлено: 2026</div>
+  <h1>Сколько можно вернуть от государства по НДФЛ</h1>
+  <p>Калькулятор, лимиты и быстрые способы получить вычет<br>без 3-НДФЛ</p>
+</div>
+
+<div class="stitle">Калькулятор возврата НДФЛ</div>
+
+<div style="font-size:13px;color:#666;margin-bottom:.5rem">За какой год считаем?</div>
+<div class="year-row">
+  <button class="year-btn" onclick="setYear(2023,this)">2023</button>
+  <button class="year-btn" onclick="setYear(2024,this)">2024</button>
+  <button class="year-btn active" onclick="setYear(2025,this)">2025</button>
+  <button class="year-btn" onclick="setYear(2026,this)">2026</button>
+</div>
+
+<div style="font-size:13px;color:#666;margin-bottom:.5rem">Как удобнее ввести доход?</div>
+<div class="toggle-wrap">
+  <button class="tog-btn active" id="togM" onclick="setMode('month')">За месяц</button>
+  <button class="tog-btn" id="togY" onclick="setMode('year')">За год</button>
+</div>
+<div class="inc-label">
+  <span id="incLbl">Средняя зарплата в месяц, включая НДФЛ</span>
+  <span class="inc-hint" id="incHint"></span>
+</div>
+<input class="inc-input" type="text" id="incInp" placeholder="0 ₽" oninput="onInc(this)" onchange="onInc(this)">
+<div style="font-size:11px;color:#888;margin-top:5px;line-height:1.5;">
+  Указывайте доход <b>до вычета НДФЛ</b> — то, что работодатель начислил, а не то, что пришло на карту. Эту сумму можно взять из <b>справки 2-НДФЛ</b> в разделе «Сведения о доходах» &mdash; <a href="https://lkfl2.nalog.ru/lkfl/" target="_blank" style="color:#639922;text-decoration:none;">Личный кабинет налогоплательщика</a>.
+</div>
+
+<div style="margin-bottom:1.5rem;">
+  <div class="rate-pill" style="margin-bottom:.75rem;">
+    <span class="rate-pct" id="rPct">13%</span>
+    <span class="rate-txt" id="rTxt">введите доход выше</span>
+  </div>
+  <div style="display:grid;gap:4px;font-size:11px;" id="scaleWrap"></div>
+</div>
+
+<h3>Расходы за <span id="yrLbl">2025</span> год</h3>
+
+<div class="card">
+  <div class="card-head">Недвижимость</div>
+  <div style="background:#EAF3DE;border-radius:8px;padding:8px 12px;font-size:12px;color:#27500A;line-height:1.5;margin-bottom:.5rem;">
+    <b>Покупка:</b> лимит 2 000 000 ₽ на каждого супруга раз в жизни. Вычет переносится по годам и может применяться к нескольким объектам до исчерпания лимита.<br>
+    <b>Проценты:</b> лимит 3 000 000 ₽ на человека, но только на один объект за всю жизнь.<br>
+    Подробнее — <a href="https://www.sberbank.ru/ru/person/blog/kak-poluchit-imuchestvennie-nalogovie-vicheti" target="_blank" style="color:#27500A;font-weight:600;">на странице Сбера</a>.
+  </div>
+  <div style="background:#E6F1FB;border-radius:8px;padding:8px 12px;font-size:12px;color:#185FA5;line-height:1.5;margin-bottom:.75rem;">
+    <b>Совет семье:</b> если суммарные проценты по ипотеке будут меньше 6 000 000 ₽ — нет смысла обоим заявлять проценты по одной квартире. Лучше один супруг использует свой лимит по процентам здесь, а второй сохранит лимит на другой объект в будущем.
+  </div>
+  <div class="row">
+    <div><div class="row-label">Покупка жилья</div><div class="row-sub">лимит 2 000 000 ₽</div>
+    <details class="cat-details" style="margin-top:6px;">
+      <summary>Что входит и условия ▸</summary>
+      <div class="cat-info">
+        <strong>Входит:</strong>
+        <ul>
+          <li>квартира, комната, доля в жилье</li>
+          <li>жилой дом или его часть</li>
+          <li>земельный участок под жилым домом (или под строительство)</li>
+        </ul>
+        <strong>Лимит 2 000 000 ₽ — на человека, не на объект.</strong> Если квартира куплена в браке, каждый из супругов может заявить до 2 000 000 ₽. То есть с одной квартиры за 4 000 000 ₽ пара вернёт до 520 000 ₽ суммарно.
+        <br><br><strong>Использовать можно один раз в жизни</strong> (по одному или нескольким объектам до исчерпания лимита в 2 000 000 ₽).
+        <br><br><strong>Остаток переносится на следующие годы</strong> до полного использования лимита. Например, НДФЛ за год — 80 000 ₽, вернули 80 000 ₽, а остаток перейдёт в следующий год.
+      </div>
+    </details></div>
+    <input class="amt-input" type="text" id="i_h" placeholder="0 ₽" oninput="fi(this);go()">
+  </div>
+  <div class="row">
+    <div><div class="row-label">Проценты по ипотеке</div><div class="row-sub">лимит 3 000 000 ₽</div>
+    <details class="cat-details" style="margin-top:6px;">
+      <summary>Что входит и условия ▸</summary>
+      <div class="cat-info">
+        <strong>Важно:</strong> в поле вводите всю сумму процентов, которую уже уплатили банку за всё время — не только за текущий год.
+        <br><br>Например, купили квартиру в 2022 году, с тех пор заплатили банку 900 000 ₽ процентов, и подаёте впервые в 2026 году — вводите 900 000 ₽. Всё это можно заявить сразу.
+        <br><br><strong>Лимит 3 000 000 ₽</strong> — на одного человека, на один объект (правило действует для ипотек с 2014 года).
+        <br><br><strong>Вычет по процентам — разовый,</strong> только на одну квартиру за всю жизнь. Если лимит не исчерпан в этом году — остаток переносится на следующие годы, пока платится ипотека.
+        <br><br><strong>Когда можно заявить:</strong> в любой год после подписания акта приёма-передачи жилья. Ждать, пока ипотека закончится, не нужно.
+      </div>
+    </details></div>
+    <input class="amt-input" type="text" id="i_m" placeholder="0 ₽" oninput="fi(this);go()">
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-head">Социальные расходы (общий лимит <span id="socLimLabel">150 000</span> ₽ в год)</div>
+  <div class="family-hint" id="socHint2024">
+    Если вашего дохода не хватает на весь лимит, вычет можно оформить через второго супруга. Один супруг не работает или в декрете? Вычет за его/её лечение оформляет работающий партнёр. Родители пенсионеры? Дети оформляют вычет за их лечение на себя. Всё законно.
+  </div>
+  <div style="background:#EAF3DE;border-radius:8px;padding:8px 12px;font-size:12px;color:#27500A;line-height:1.5;margin-bottom:.75rem;" id="socSpouseNote">
+    Каждый из супругов имеет свой лимит 150 000 ₽ в год. Если ваших расходов больше — один партнёр оформляет 150 000 на себя, второй тоже 150 000 на себя. Итого пара возвращает вдвое больше.
+  </div>
+  <div style="display:none;background:#FAEEDA;border-radius:8px;padding:8px 12px;font-size:12px;color:#854F0B;line-height:1.5;margin-bottom:.75rem;" id="socHint2023">
+    За 2023 год лимит 120 000 ₽, подача только через 3-НДФЛ. Упрощённый порядок работает для расходов с 01.01.2024. Если вашего дохода не хватает на весь лимит, вычет можно оформить через второго супруга. Один супруг не работает или в декрете? Вычет за его/её лечение оформляет работающий партнёр. Родители пенсионеры? Дети оформляют вычет за их лечение на себя. Всё законно.
+  </div>
+  <div class="row">
+    <div>
+      <div class="row-label">Медицинские услуги</div>
+      <div class="row-sub">за себя, супруга, детей до 24 лет, родителей</div>
+
+      <details class="cat-details">
+        <summary>Что входит и условия ▸</summary>
+        <div class="cat-info">
+          <strong>Входит:</strong>
+          <ul>
+            <li>приёмы терапевта и узких специалистов</li>
+            <li>анализы, УЗИ, МРТ, КТ, рентген и другая диагностика</li>
+            <li>стоматология: лечение кариеса, пломбы, удаление, ортодонтия, чистка</li>
+            <li>хирургические операции, стационар, дневной стационар</li>
+            <li>реабилитация и физиотерапия</li>
+            <li>платные роды, наблюдение беременности</li>
+            <li>лечение в санатории (только медуслуги, не путёвка)</li>
+            <li>ДМС (добровольное медицинское страхование)</li>
+          </ul>
+          <strong>Обязательные условия:</strong>
+          <ul>
+            <li>российская лицензия на медицинскую деятельность у клиники/врача</li>
+            <li>справка об оплате медицинских услуг (с 2024 г. достаточно только её)</li>
+          </ul>
+        </div>
+      </details>
+      <span class="row-tip tip-simple">упрощённо через Т-Банк, Сбер, ЛК ФНС</span>
+      <span class="row-tip tip-old" style="display:none;background:#FAEEDA;color:#854F0B;">только через 3-НДФЛ</span>
+      <span class="row-tip">вернуть через себя или второго супруга</span>
+    </div>
+    <input class="amt-input" type="text" id="i_med" placeholder="0 ₽" oninput="fi(this);go()">
+  </div>
+  <div class="row">
+    <div>
+      <div class="row-label">Лекарства</div>
+      <div class="row-sub">за себя, супруга, детей до 24 лет, родителей</div>
+      <span class="row-tip" style="background:#FAEEDA;color:#854F0B;">только через 3-НДФЛ</span>
+      <span class="row-tip">вернуть через себя или второго супруга</span>
+
+      <details class="cat-details">
+        <summary>Что входит и условия ▸</summary>
+        <div class="cat-info">
+          <strong>Входит:</strong> любые препараты, назначенные лечащим врачом — антибиотики, гормоны, обезболивающие, препараты при хронических заболеваниях и другие.
+          <br><br><strong>Обязательные условия:</strong>
+          <ul>
+            <li>рецепт по форме 107-1/у — врач выписывает в двух экземплярах, один оставляете себе для налоговой (с 2024 принимаются и электронные рецепты)</li>
+            <li>чеки из аптеки или выписка из банка</li>
+          </ul>
+          <strong>Отдельная история для льготников.</strong> Если вы получаете лекарства бесплатно по льготному рецепту (инвалидность I–II группы, дети до 3 лет и др.) — вычет не применяется, вы ничего не платили. Но если вы отказались от льготы в пользу денежной компенсации и покупаете препараты сами — вычет оформить можно.
+        </div>
+      </details>
+      <div style="font-size:11px;color:#888;margin-top:5px;line-height:1.4;">Нужен рецепт от врача. Упрощённый порядок на лекарства не распространяется.</div>
+    </div>
+    <input class="amt-input" type="text" id="i_lek" placeholder="0 ₽" oninput="fi(this);go()">
+  </div>
+  <div class="row">
+    <div>
+      <div class="row-label" id="eduLabel">Обучение / курсы</div>
+      <div class="row-sub" id="eduSub">за себя, супруга (очно) и братьев/сестёр до 24 лет</div>
+      <details class="cat-details">
+        <summary>Что входит и условия ▸</summary>
+        <div class="cat-info">
+          <strong>Входит (любая форма — очно, заочно, дистанционно):</strong>
+          <ul>
+            <li>ВУЗ, колледж, техникум</li>
+            <li>автошкола</li>
+            <li>языковые курсы</li>
+            <li>курсы повышения квалификации, профессиональной переподготовки</li>
+            <li>онлайн-курсы (Skillbox, Нетология и др.) — если есть образовательная лицензия</li>
+            <li>с 2024: обучение супруга (только очная форма)</li>
+            <li>обучение братьев/сестёр до 24 лет — очно</li>
+          </ul>
+          <strong>Обязательное условие:</strong> у учебного заведения должна быть лицензия на образовательную деятельность. Проверить можно в реестре Рособрнадзора.
+        </div>
+      </details>
+      <span class="row-tip tip-simple">упрощённо через ЛК ФНС</span>
+      <span class="row-tip tip-old" style="display:none;background:#FAEEDA;color:#854F0B;">только через 3-НДФЛ</span>
+      <span class="row-tip">вернуть через себя или второго супруга</span>
+    </div>
+    <input class="amt-input" type="text" id="i_edu" placeholder="0 ₽" oninput="fi(this);go()">
+  </div>
+  <div class="row">
+    <div>
+      <div class="row-label">Фитнес и спорт</div>
+      <div class="row-sub">за себя и детей до 18 лет</div>
+
+      <details class="cat-details">
+        <summary>Что входит и условия ▸</summary>
+        <div class="cat-info">
+          <strong>Входит:</strong>
+          <ul>
+            <li>абонемент в фитнес-клуб, тренажёрный зал</li>
+            <li>бассейн (если организация в реестре)</li>
+            <li>йога, пилатес, танцевальные студии</li>
+            <li>детские спортивные секции (футбол, гимнастика, борьба и др.)</li>
+            <li>персональный тренер — если он ИП и включён в реестр Минспорта</li>
+          </ul>
+          <strong>Обязательное условие:</strong> организация должна быть в перечне Минспорта на тот год, когда вы платили. Проверить можно на <a href="https://minsport.gov.ru" target="_blank" style="color:#639922;">minsport.gov.ru</a>. Перечень обновляется каждый год.
+        </div>
+      </details>
+      <span class="row-tip tip-simple">упрощённо через Сбер, Т-Банк</span>
+      <span class="row-tip tip-old" style="display:none;background:#FAEEDA;color:#854F0B;">только через 3-НДФЛ</span>
+      <span class="row-tip">вернуть через себя или второго супруга</span>
+    </div>
+    <input class="amt-input" type="text" id="i_sp" placeholder="0 ₽" oninput="fi(this);go()">
+  </div>
+</div>
+
+<div class="card" style="border:1.5px solid #97C459;background:#fafff5;">
+  <div class="card-head" style="color:#3B6D11;border-bottom-color:#c8e8a0;">Дорогостоящее лечение — не входит в лимит <span id="costlyLimLabel">150 000</span> ₽</div>
+  <div style="background:#EAF3DE;border-radius:8px;padding:8px 12px;font-size:12px;color:#27500A;line-height:1.5;margin-bottom:.75rem;">
+Вычет с полной суммы расходов — без ограничений. Онкология, ЭКО, трансплантация, сложное ортопедическое лечение с имплантами (включая зубные) и другие виды из перечня Правительства РФ. В справке из клиники должен стоять код услуги <strong>2</strong>.
+      <details class="cat-details">
+        <summary>Что входит и условия ▸</summary>
+        <div class="cat-info">
+          <strong>Входит (перечень Постановления Правительства №458):</strong>
+          <ul>
+            <li>онкология: операции, химио- и лучевая терапия</li>
+            <li>ЭКО (лечение бесплодия)</li>
+            <li>трансплантация органов и тканей</li>
+            <li>протезирование суставов и эндопротезирование</li>
+            <li>имплантация зубов с костной пластикой</li>
+            <li>высокотехнологичная медицинская помощь (ВМП)</li>
+            <li>лечение сахарного диабета с осложнениями</li>
+          </ul>
+          <strong>Главный признак:</strong> в справке из клиники в поле «Код услуги» должна стоять цифра <strong>2</strong>. Код 1 — обычное лечение (лимит 150 000 ₽), код 2 — дорогостоящее (без лимита).
+          <br><strong>Условие:</strong> российская лицензия у клиники
+        </div>
+      </details>
+  </div>
+  <div class="row">
+    <div>
+      <div class="row-label">Дорогостоящее лечение</div>
+      <div class="row-sub">без лимита — за себя, супруга, детей, родителей</div>
+      <span class="row-tip tip-simple">упрощённо через ЛК ФНС</span>
+      <span class="row-tip tip-old" style="display:none;background:#FAEEDA;color:#854F0B;">только через 3-НДФЛ</span>
+      <span class="row-tip">вернуть через себя или второго супруга</span>
+    </div>
+    <input class="amt-input" type="text" id="i_me" placeholder="0 ₽" oninput="fi(this);go()">
+  </div>
+</div>
+
+<div class="card">
+  <div class="row-label" style="font-weight:600;">Обучение ребёнка</div>
+  <div class="row-sub" id="cLimBlock">лимит <span id="cLim">110 000</span> ₽ на каждого ребёнка</div>
+  <details class="cat-details">
+    <summary>Что входит и условия ▸</summary>
+    <div class="cat-info">
+      <strong>Входит:</strong>
+      <ul>
+        <li>платный детский сад (образовательные услуги, не питание)</li>
+        <li>частная школа</li>
+        <li>ВУЗ (только дневное отделение)</li>
+        <li>кружки, студии, секции</li>
+        <li>языковые школы для детей</li>
+      </ul>
+      <strong>Обязательные условия:</strong>
+      <ul>
+        <li>только очная форма обучения</li>
+        <li>ребёнок до 24 лет</li>
+        <li>лицензия у учебного заведения (в т.ч. у кружков и секций)</li>
+        <li>оформляет любой из родителей</li>
+      </ul>
+    </div>
+  </details>
+  <span class="row-tip tip-simple" id="cTipSimple">упрощённо через ЛК ФНС</span>
+  <span class="row-tip" id="cTipOld" style="display:none;background:#FAEEDA;color:#854F0B;">только через 3-НДФЛ</span>
+  <span class="row-tip">вернуть через себя или второго супруга</span>
+  <div id="childrenContainer" style="margin-top:.6rem;"></div>
+  <button class="add-child-btn" onclick="addChild()">+ Добавить ребёнка</button>
+  <div style="background:#EAF3DE;border-radius:8px;padding:8px 12px;font-size:12px;color:#27500A;line-height:1.5;margin-top:.6rem;" id="cNote2024">Лимит 110 000 ₽ — на каждого ребёнка в общей сумме на обоих родителей. С тремя детьми семья может заявить до 330 000 ₽ суммарно — по 110 000 на каждого.</div>
+  <div style="background:#EAF3DE;border-radius:8px;padding:8px 12px;font-size:12px;color:#27500A;line-height:1.5;margin-top:.6rem;display:none" id="cNote2023">Лимит 50 000 ₽ — на каждого ребёнка в общей сумме на обоих родителей. Если у одного из вас дохода не хватает — оформите через второго супруга.</div>
+  <input type="hidden" id="i_cm" value="0">
+</div>
+
+<div class="card">
+  <div class="card-head">Инвестиции</div>
+  <div class="row">
+    <div><div class="row-label">Взносы на ИИС за год</div><div class="row-sub">лимит 400 000 ₽ — только свои взносы</div>
+    <details class="cat-details" style="margin-top:6px;">
+      <summary>Условия и важные нюансы ▸</summary>
+      <div class="cat-info">
+        <strong>ИИС типа А (открытые до 31.12.2023):</strong> вычет на взносы до 400 000 ₽ в год, минимальный срок — 3 года. Можно продолжать пользоваться по старым правилам.
+        <br><br><strong>ИИС-3 (новый, с 2024 года):</strong> объединяет вычет на взносы (до 400 000 ₽/год) и освобождение от налога на прибыль при закрытии. Оба вычета доступны одновременно. Счетов можно открыть до трёх.
+        <ul>
+          <li>открыт в 2024–2026 году — минимальный срок 5 лет</li>
+          <li>с 2027 года срок постепенно растёт и к 2031 году достигнет 10 лет</li>
+        </ul>
+        <strong>⚠️ Досрочное закрытие:</strong> все полученные вычеты придётся вернуть плюс пени за каждый день. Исключение — вывод средств на дорогостоящее лечение (счёт при этом не закрывается и льготы сохраняются).
+        <br><br>Подробнее об условиях ИИС читайте на <a href="https://www.sberbank.ru/ru/person/investments/broker_service/faq/10882" target="_blank" style="color:#639922;">странице Сбера</a>.
+      </div>
+    </details></div>
+    <input class="amt-input" type="text" id="i_iis" placeholder="0 ₽" oninput="fi(this);go()">
+  </div>
+</div>
+
+<button class="calc-btn" onclick="recalc()">Рассчитать</button>
+
+<div class="result-box" id="resultBox">
+  <div id="resultHint" style="text-align:center;padding:1.5rem 0;color:#aaa;font-size:14px;">Введите доход выше и нажмите «Рассчитать»</div>
+  <div id="resultMain" style="display:none">
+    <div style="font-size:11px;color:#888;margin-bottom:.75rem;letter-spacing:.03em;">РАСЧЁТ ЗА <span id="yrLbl2">2025</span> ГОД</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #e8e6e0;">
+      <span style="color:#666;font-size:13px;">Годовой доход</span>
+      <span style="font-weight:500;" id="r_income_used">0 ₽</span>
+    </div>
+    <div style="padding:8px 0;border-bottom:1px solid #e8e6e0;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span style="color:#666;font-size:13px;">НДФЛ уплаченный</span>
+        <span style="font-weight:500;" id="r_tax_full">0 ₽</span>
+      </div>
+      <div id="r_tax_breakdown" style="font-size:11px;color:#aaa;margin-top:3px;line-height:1.6;"></div>
+    </div>
+    <div style="padding:8px 0;border-bottom:2px solid #97C459;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span style="color:#666;font-size:13px;">НДФЛ после вычетов</span>
+        <span style="font-weight:500;" id="r_tax_after">0 ₽</span>
+      </div>
+      <div id="r_tax_after_breakdown" style="font-size:11px;color:#aaa;margin-top:3px;line-height:1.6;"></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0 4px;">
+      <span style="color:#27500A;font-weight:700;font-size:16px;">К возврату</span>
+      <span style="color:#27500A;font-weight:800;font-size:22px;" id="r_t">0 ₽</span>
+    </div>
+    <div id="r_carry_info" style="display:none;margin-top:1rem;border-radius:10px;overflow:hidden;font-size:13px;"></div>
+    <div style="margin-top:1rem;">
+      <div style="font-size:11px;color:#888;margin-bottom:.5rem;letter-spacing:.03em;">ДЕТАЛИЗАЦИЯ ПО КАТЕГОРИЯМ</div>
+      <div class="res-grid">
+        <div class="res-item"><div class="rl">Имущественный</div><div class="rv" id="r_p">0 ₽</div></div>
+        <div class="res-item"><div class="rl">Социальный</div><div class="rv" id="r_s">0 ₽</div></div>
+        <div class="res-item"><div class="rl">Обучение ребёнка</div><div class="rv" id="r_c">0 ₽</div></div>
+        <div class="res-item"><div class="rl">ИИС</div><div class="rv" id="r_i">0 ₽</div></div>
+      </div>
+    </div>
+    <div class="warn" id="wrn" style="display:none"></div>
+    <div class="note" style="margin-top:.75rem;">
+      Порядок приоритетов: сначала ИИС (только свои взносы, не переносится), затем социальные и обучение детей, последним имущественный (переносится на следующий год).
+      <div style="margin-top:.5rem;background:#EAF3DE;border-radius:8px;padding:8px 12px;font-size:12px;color:#27500A;line-height:1.5;">
+        Совет: если социальные расходы или обучение детей можно оформить через второго супруга (если у него или неё достаточно НДФЛ) — лучше так и сделать. Тогда ваш НДФЛ полностью уйдёт на ИИС и имущественный вычет.
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<div class="stitle">Где получить быстро — без 3-НДФЛ</div>
+<div style="font-size:12px;color:#888;margin-bottom:1rem;line-height:1.5;">Упрощённый порядок работает для расходов с 01.01.2024. За 2023 год только через 3-НДФЛ.</div>
+
+<a class="fast-card" href="https://www.tbank.ru/finance/blog/minus-tax/" target="_blank">
+  <div class="fast-icon ic-green">📱</div>
+  <div>
+    <div class="ft">Т-Банк — прямо в приложении</div>
+    <div class="fs">Операции → Налоговые вычеты. Банк сам запрашивает справки у партнёров и отправляет в ФНС. Вам только подписать в ЛК налоговой.</div>
+    <div><span class="tag">Лечение</span><span class="tag">Обучение</span><span class="tag">ИИС</span></div>
+    <div class="fl">tbank.ru → инструкция ↗</div>
+  </div>
+</a>
+
+<a class="fast-card" href="https://blog.domclick.ru/ipoteka/post/kak-poluchit-uproshennyj-nalogovyj-vychet-s-pomoshyu-domklik-instrukciya" target="_blank">
+  <div class="fast-icon ic-green">🏠</div>
+  <div>
+    <div class="ft">ДомКлик (Сбер) — для ипотечников</div>
+    <div class="fs">Сбер передаёт данные напрямую в ФНС. Заявление появляется в ЛК после 20 марта. Срок получения 1,5 месяца вместо 4-х.</div>
+    <div><span class="tag">Покупка жилья</span><span class="tag">Ипотека</span></div>
+    <div class="fl">domclick.ru → инструкция ↗</div>
+  </div>
+</a>
+
+<a class="fast-card" href="https://www.sberbank.ru/ru/person/dist_services/tax_refund" target="_blank">
+  <div class="fast-icon ic-green">💳</div>
+  <div>
+    <div class="ft">СберОнлайн — один клик за соцрасходы</div>
+    <div class="fs">Если платила картой Сбера в клинике, фитнес-клубе или школе из списка партнёров — придёт уведомление в СберОнлайн. Соглашаешься, дальше автоматически.</div>
+    <div><span class="tag">Лечение</span><span class="tag">Спорт</span><span class="tag">Обучение</span></div>
+    <div class="fl">sberbank.ru → налоговый вычет ↗</div>
+  </div>
+</a>
+
+<a class="fast-card" href="https://lkfl2.nalog.ru/lkfl/login" target="_blank">
+  <div class="fast-icon ic-blue">📋</div>
+  <div>
+    <div class="ft">Личный кабинет ФНС — универсально</div>
+    <div class="fs">После 20 марта ФНС собирает данные от банков и работодателей. Находишь предзаполненное заявление, проверяешь, подписываешь. Деньги в среднем за 8 дней.</div>
+    <div><span class="tag tag-b">Все виды вычетов</span></div>
+    <div class="fl fl-b">lkfl2.nalog.ru ↗</div>
+  </div>
+</a>
+
+<a class="fast-card" href="https://www.gosuslugi.ru/help/faq/tax_declaration/103097" target="_blank">
+  <div class="fast-icon ic-blue">🏛️</div>
+  <div>
+    <div class="ft">Госуслуги — вход в ЛК ФНС</div>
+    <div class="fs">Удобно, если уже авторизована там. Заходишь в ЛК ФНС через учётку Госуслуг и оформляешь всё в одном месте.</div>
+    <div><span class="tag tag-b">Все виды вычетов</span></div>
+    <div class="fl fl-b">gosuslugi.ru ↗</div>
+  </div>
+</a>
+
+<div class="tip-amber">В 2026 году можно вернуть деньги сразу за три года: 2023, 2024 и 2025. Социальные вычеты подавайте первыми — остаток не переносится на следующий год.</div>
+
+
+<div class="divider"></div>
+<div class="stitle">Разборы из практики</div>
+
+<style>
+.cases-outer{position:relative;overflow:hidden;margin-bottom:.3rem;}
+.cases-track{display:flex;transition:transform .3s ease;will-change:transform;}
+.case-slide{min-width:100%;box-sizing:border-box;padding:0 0 4px 0;}
+.case-card{background:#fff;border:1px solid #e8e6e0;border-radius:14px;padding:1.25rem;line-height:1.6;}
+.case-title{font-size:14px;font-weight:600;color:#1a1a18;margin-bottom:.5rem;}
+.case-body{font-size:13px;color:#444;margin-bottom:.75rem;}
+.case-result{background:#EAF3DE;border-radius:10px;padding:.75rem 1rem;font-size:13px;color:#27500A;font-weight:600;}
+.case-warn{background:#FAEEDA;border-radius:10px;padding:.75rem 1rem;font-size:13px;color:#854F0B;margin-top:.5rem;}
+.cases-dots{display:flex;justify-content:center;gap:6px;margin-top:.3rem;}
+.dot{width:7px;height:7px;border-radius:50%;background:#d0cec8;cursor:pointer;transition:background .2s;}
+.dot.active{background:#639922;}
+.cases-nav{display:flex;justify-content:space-between;margin-top:.5rem;}
+.nav-btn{background:none;border:1px solid #d0cec8;border-radius:20px;padding:5px 16px;font-size:12px;color:#666;cursor:pointer;font-family:inherit;}
+.nav-btn:hover{border-color:#97C459;color:#27500A;}
+.cat-details{margin-top:6px;}
+.cat-details>summary{font-size:11px;color:#639922;cursor:pointer;user-select:none;list-style:none;display:inline;}
+.cat-details>summary::-webkit-details-marker{display:none;}
+.cat-details[open]>summary{color:#27500A;}
+.cat-info{font-size:11px;color:#555;margin-top:6px;line-height:1.6;background:#f7f6f2;border-radius:8px;padding:8px 12px;}
+.cat-info strong{color:#1a1a18;}
+.cat-info ul{margin:4px 0 2px 0;padding-left:14px;}
+.cat-info li{margin:1px 0;}
+.cat-info .ci-warn{color:#854F0B;background:#FAEEDA;border-radius:6px;padding:3px 7px;display:inline-block;margin-top:4px;font-size:10px;}
+.add-child-btn{background:none;border:1px dashed #97C459;color:#639922;border-radius:8px;padding:5px 14px;font-size:12px;cursor:pointer;margin-top:.4rem;font-family:inherit;width:100%;}
+.add-child-btn:hover{background:#EAF3DE;}
+.child-row{display:flex;justify-content:space-between;align-items:center;padding:.4rem 0;border-bottom:1px solid #f0ede6;}
+.child-row:last-child{border-bottom:none;}
+.child-lbl{font-size:13px;color:#555;min-width:80px;}
+.child-rm{background:none;border:none;color:#aaa;font-size:16px;cursor:pointer;padding:0 4px;line-height:1;}
+.child-rm:hover{color:#c0392b;}
+</style>
+
+<div class="cases-outer">
+  <div class="cases-track" id="casesTrack">
+
+    <div class="case-slide">
+      <div class="case-card">
+        <div class="case-title">Оплатили обучение за 3 года вперёд — потеряли половину вычета</div>
+        <div class="case-body">Клиент заплатил 300 000 ₽ сразу за три года курсов. Всё в одном чеке, в одном году. Лимит вычета за год — 150 000 ₽. Остаток на следующий год не переносится.<br><br>В итоге вернул только 19 500 ₽. А мог бы — 39 000 ₽, если бы разбил оплату на два года по 150 000 ₽.</div>
+        <div class="case-result">Вывод: платите за обучение по годам, не вперёд. Лишнее сгорает.</div>
+      </div>
+    </div>
+
+    <div class="case-slide">
+      <div class="case-card">
+        <div class="case-title">Жена в декрете — муж вернул за её лечение</div>
+        <div class="case-body">Жена потратила 90 000 ₽ на лечение зубов. В декрете НДФЛ не платила, подать не могла.<br><br>Муж оформил вычет на себя. В его справке от работодателя за год уплачено 95 000 ₽ НДФЛ. Подал через ЛК ФНС, приложил справку из клиники, свидетельство о браке.</div>
+        <div class="case-result">Вернули 11 700 ₽. Деньги пришли мужу на счёт.</div>
+      </div>
+    </div>
+
+    <div class="case-slide">
+      <div class="case-card">
+        <div class="case-title">Зубные импланты — вычет без лимита</div>
+        <div class="case-body">Клиентка поставила два импланта — 185 000 ₽. Обычный лимит соцвычета 150 000 ₽. Но имплантация с костной пластикой относится к дорогостоящему лечению (перечень Правительства РФ, код услуги 2).<br><br>Клиника выдала справку с кодом 2. Это значит — вычет со всей суммы, без ограничений.</div>
+        <div class="case-result">Вернули: 185 000 × 13% = 24 050 ₽ вместо 19 500 ₽ при обычном лимите.</div>
+        <div class="case-warn">Проверьте код в справке заранее. Обычное протезирование без имплантов идёт по коду 1 — туда лимит применяется.</div>
+      </div>
+    </div>
+
+    <div class="case-slide">
+      <div class="case-card">
+        <div class="case-title">Соцвычет и имущественный в одном году — важен порядок</div>
+        <div class="case-body">Клиент купил квартиру и платил за лечение. За год уплатил НДФЛ — 45 000 ₽. Социальный вычет — 18 000 ₽, имущественный — большой, растянется на годы.<br><br>Если сначала подать имущественный — заберёт все 45 000 ₽, соцвычет сгорит. Если сначала соцвычет — вернут 18 000 ₽, остаток 27 000 ₽ пойдёт на имущественный и перенесётся дальше.</div>
+        <div class="case-result">Вывод: сначала всегда подавайте социальные вычеты. Имущественный переносится, социальный — нет.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+<div class="cases-dots" id="casesDots">
+  <div class="dot active" onclick="goCase(0)"></div>
+  <div class="dot" onclick="goCase(1)"></div>
+  <div class="dot" onclick="goCase(2)"></div>
+  <div class="dot" onclick="goCase(3)"></div>
+</div>
+<div class="cases-nav">
+  <button class="nav-btn" onclick="prevCase()">← назад</button>
+  <button class="nav-btn" onclick="nextCase()">дальше →</button>
+</div>
+
+<script>
+var cIdx=0,cTotal=4;
+function goCase(n){
+  cIdx=n;
+  document.getElementById('casesTrack').style.transform='translateX(-'+n*100+'%)';
+  document.querySelectorAll('.dot').forEach(function(d,i){d.classList.toggle('active',i===n);});
+}
+function nextCase(){goCase((cIdx+1)%cTotal);}
+function prevCase(){goCase((cIdx-1+cTotal)%cTotal);}
+</script>
+
+<div class="brand">
+  <a href="https://t.me/marina_neurobuh" target="_blank">Нужны услуги бухгалтера? Нажмите сюда.</a>
+</div>
+
+</div>
+
+<script>
+var yr=2025,mode='month',income=0;
+var yearData={};
+var INPUT_IDS=['incInp','i_h','i_m','i_med','i_lek','i_edu','i_sp','i_me','i_iis'];
+var childrenCount=0;
+function saveYearData(y){
+  var d={mode:mode,resultShown:document.getElementById('resultMain').style.display!=='none'};
+  INPUT_IDS.forEach(function(id){var el=document.getElementById(id);d[id]=el?el.value:'';});
+  d.childrenCount=childrenCount;
+  for(var i=0;i<childrenCount;i++){var el=document.getElementById('i_ch_'+i);d['i_ch_'+i]=el?el.value:'';}
+  yearData[y]=d;
+}
+function loadYearData(y){
+  var d=yearData[y]||{};
+  INPUT_IDS.forEach(function(id){var el=document.getElementById(id);if(el)el.value=d[id]||'';});
+  var cnt=d.childrenCount||0;
+  while(childrenCount>0)removeChild(childrenCount-1);
+  for(var i=0;i<(cnt||1);i++)addChild();
+  for(var i=0;i<childrenCount;i++){var el=document.getElementById('i_ch_'+i);if(el)el.value=d['i_ch_'+i]||'';}
+  // восстановить mode без сброса поля
+  var m=d.mode||'month';
+  if(m!==mode){
+    mode=m;
+    document.getElementById('togM').classList.toggle('active',mode==='month');
+    document.getElementById('togY').classList.toggle('active',mode==='year');
+  }
+  // пересчитать income из поля
+  var incVal=pa(document.getElementById('incInp').value);
+  income=mode==='month'?incVal*12:incVal;
+  var hint='';
+  if(incVal>0)hint=mode==='month'?'= '+income.toLocaleString('ru-RU')+' ₽ в год':'\u2248 '+Math.round(income/12).toLocaleString('ru-RU')+' ₽/мес';
+  document.getElementById('incHint').textContent=hint;
+  // показать/скрыть результат
+  var hasResult=d.resultShown&&income>0;
+  document.getElementById('resultHint').style.display=hasResult?'none':'block';
+  document.getElementById('resultHint').style.color='#aaa';
+  document.getElementById('resultHint').textContent='Введите доход выше и нажмите «Рассчитать»';
+  document.getElementById('resultMain').style.display=hasResult?'block':'none';
+}
+function fmt(n){return Math.round(n).toLocaleString('ru-RU')+'\u00a0\u20bd';}
+function pa(s){return parseFloat((s||'').replace(/[\s\u00a0]/g,'').replace(/[^\d.]/g,''))||0;}
+function v(id){return pa(document.getElementById(id).value);}
+function fi(el){
+  var cur=el.selectionStart;
+  var raw=el.value.replace(/[\s\u00a0]/g,'').replace(/[^\d]/g,'');
+  if(!raw){el.value='';return;}
+  el.value=parseInt(raw).toLocaleString('ru-RU');
+}
+function setMode(m){
+  mode=m;
+  document.getElementById('togM').classList.toggle('active',m==='month');
+  document.getElementById('togY').classList.toggle('active',m==='year');
+  document.getElementById('incLbl').textContent=m==='month'?'Средняя зарплата в месяц, включая НДФЛ':'Доход за '+yr+' год, включая НДФЛ';
+  document.getElementById('incInp').value='';
+  document.getElementById('incHint').textContent='';
+  income=0;go();
+}
+function setYear(y,btn){
+  saveYearData(yr);
+  yr=y;
+  document.querySelectorAll('.year-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  ['yrLbl','yrLbl2'].forEach(id=>document.getElementById(id).textContent=y);
+  var is2024=y>=2024;
+  // соцлимит
+  document.getElementById('socLimLabel').textContent=is2024?'150\u00a0000':'120\u00a0000';
+  document.getElementById('costlyLimLabel').textContent=is2024?'150\u00a0000':'120\u00a0000';
+  document.getElementById('socSpouseNote').innerHTML=is2024
+    ?'\u041a\u0430\u0436\u0434\u044b\u0439 \u0438\u0437 \u0441\u0443\u043f\u0440\u0443\u0433\u043e\u0432 \u0438\u043c\u0435\u0435\u0442 \u0441\u0432\u043e\u0439 \u043b\u0438\u043c\u0438\u0442 150\u00a0000\u00a0\u20bd \u0432 \u0433\u043e\u0434. \u0415\u0441\u043b\u0438 \u0440\u0430\u0441\u0445\u043e\u0434\u043e\u0432 \u0431\u043e\u043b\u044c\u0448\u0435 \u2014 \u043e\u0434\u0438\u043d \u043f\u0430\u0440\u0442\u043d\u0451\u0440 \u043e\u0444\u043e\u0440\u043c\u043b\u044f\u0435\u0442 150\u00a0000, \u0432\u0442\u043e\u0440\u043e\u0439 \u0442\u043e\u0436\u0435 150\u00a0000. \u0418\u0442\u043e\u0433\u043e \u043f\u0430\u0440\u0430 \u0432\u043e\u0437\u0432\u0440\u0430\u0449\u0430\u0435\u0442 \u0432\u0434\u0432\u043e\u0435 \u0431\u043e\u043b\u044c\u0448\u0435.'
+    :'\u041a\u0430\u0436\u0434\u044b\u0439 \u0438\u0437 \u0441\u0443\u043f\u0440\u0443\u0433\u043e\u0432 \u0438\u043c\u0435\u0435\u0442 \u0441\u0432\u043e\u0439 \u043b\u0438\u043c\u0438\u0442 120\u00a0000\u00a0\u20bd \u0432 \u0433\u043e\u0434. \u0415\u0441\u043b\u0438 \u0440\u0430\u0441\u0445\u043e\u0434\u043e\u0432 \u0431\u043e\u043b\u044c\u0448\u0435 \u2014 \u043e\u0434\u0438\u043d \u043f\u0430\u0440\u0442\u043d\u0451\u0440 \u043e\u0444\u043e\u0440\u043c\u043b\u044f\u0435\u0442 120\u00a0000, \u0432\u0442\u043e\u0440\u043e\u0439 \u0442\u043e\u0436\u0435 120\u00a0000. \u0418\u0442\u043e\u0433\u043e \u043f\u0430\u0440\u0430 \u0432\u043e\u0437\u0432\u0440\u0430\u0449\u0430\u0435\u0442 \u0432\u0434\u0432\u043e\u0435 \u0431\u043e\u043b\u044c\u0448\u0435.';
+  // hint в карточке соцрасходов
+  document.getElementById('socHint2024').style.display=is2024?'':'none';
+  document.getElementById('socHint2023').style.display=is2024?'none':'';
+  // подсказки упрощённой подачи
+  document.querySelectorAll('.tip-simple').forEach(el=>el.style.display=is2024?'':'none');
+  document.querySelectorAll('.tip-old').forEach(el=>el.style.display=is2024?'none':'');
+  // обучение ребёнка
+  document.getElementById('cLim').textContent=is2024?'110\u00a0000':'50\u00a0000';
+  document.getElementById('cLimBlock').innerHTML=is2024
+    ?'лимит <span id="cLim">110\u00a0000</span> \u20bd на каждого ребёнка'
+    :'лимит <span id="cLim">50\u00a0000</span> \u20bd общий на обоих родителей';
+  document.getElementById('cTipSimple').style.display=is2024?'':'none';
+  document.getElementById('eduLabel').textContent='Обучение / курсы';
+  document.getElementById('eduSub').textContent=is2024?'за себя, супруга (очно) и братьев/сестёр до 24 лет':'за себя и братьев/сестёр до 24 лет (очно)';
+  document.getElementById('cTipOld').style.display=is2024?'none':'';
+  document.getElementById('cNote2024').style.display=is2024?'':'none';
+  document.getElementById('cNote2023').style.display=is2024?'none':'';
+  if(mode==='year')document.getElementById('incLbl').textContent='Доход за '+y+' год, включая НДФЛ';
+  loadYearData(y);
+  renderScale();
+  go();
+}
+function onInc(el){
+  fi(el);
+  var raw=el.value.replace(/[\s\u00a0]/g,'').replace(/[^\d]/g,'');
+  var n=parseInt(raw)||0;
+  income=mode==='month'?n*12:n;
+  var hint='';
+  if(n>0)hint=mode==='month'?'= '+income.toLocaleString('ru-RU')+' ₽ в год':'≈ '+Math.round(income/12).toLocaleString('ru-RU')+' ₽/мес';
+  document.getElementById('incHint').textContent=hint;
+  go();
+}
+// Ставки: 2023-2024 двухступенчатые, 2025+ пятиступенчатые
+function getRate(a){
+  if(yr>=2025){
+    return a<=2400000?0.13:a<=5000000?0.15:a<=20000000?0.18:a<=50000000?0.20:0.22;
+  } else {
+    return a<=5000000?0.13:0.15;
+  }
+}
+function getTax(a){
+  if(a<=0)return 0;
+  if(yr>=2025){
+    if(a<=2400000)return a*0.13;
+    if(a<=5000000)return 312000+(a-2400000)*0.15;
+    if(a<=20000000)return 702000+(a-5000000)*0.18;
+    if(a<=50000000)return 3402000+(a-20000000)*0.20;
+    return 9402000+(a-50000000)*0.22;
+  } else {
+    if(a<=5000000)return a*0.13;
+    return 650000+(a-5000000)*0.15;
+  }
+}
+function renderScale(){
+  var wrap=document.getElementById('scaleWrap');
+  var rate=getRate(income);
+  wrap.innerHTML='';
+  var steps=yr>=2025
+    ?[{r:0.13,lbl:'до 2,4 млн'},{r:0.15,lbl:'до 5 млн'},{r:0.18,lbl:'до 20 млн'},{r:0.20,lbl:'до 50 млн'},{r:0.22,lbl:'свыше 50 млн'}]
+    :[{r:0.13,lbl:'до 5 млн'},{r:0.15,lbl:'свыше 5 млн'}];
+  wrap.style.gridTemplateColumns='repeat('+steps.length+',1fr)';
+  steps.forEach(function(s){
+    var act=income>0&&s.r===rate;
+    var d=document.createElement('div');
+    d.className='scale-cell';
+    d.dataset.rate=s.r;
+    d.style.cssText='border-radius:6px;padding:5px 4px;text-align:center;'+(act?'background:#EAF3DE;':'background:#f7f6f2;border:1px solid #e8e6e0;');
+    d.innerHTML='<div style="font-weight:700;font-size:13px;color:'+(act?'#27500A':'#666')+';">'+Math.round(s.r*100)+'%</div><div style="font-size:10px;color:'+(act?'#3B6D11':'#888')+';line-height:1.3;">'+s.lbl+'</div>';
+    wrap.appendChild(d);
+  });
+}
+
+function getTaxBreakdownText(a){
+  if(a<=0)return '';
+  var parts=[];
+  function addPart(rate,chunk){
+    if(chunk<=0)return;
+    parts.push(Math.round(rate*100)+'% × '+Math.round(chunk).toLocaleString('ru-RU')+' = '+Math.round(chunk*rate).toLocaleString('ru-RU')+' ₽');
+  }
+  if(yr>=2025){
+    addPart(0.13,Math.min(a,2400000));
+    if(a>2400000)addPart(0.15,Math.min(a,5000000)-2400000);
+    if(a>5000000)addPart(0.18,Math.min(a,20000000)-5000000);
+    if(a>20000000)addPart(0.20,Math.min(a,50000000)-20000000);
+    if(a>50000000)addPart(0.22,a-50000000);
+  } else {
+    addPart(0.13,Math.min(a,5000000));
+    if(a>5000000)addPart(0.15,a-5000000);
+  }
+  return parts.join('<br>');
+}
+
+function getAfterBreakdownHTML(income,deduction,base){
+  var fmt2=function(n){return Math.round(n).toLocaleString('ru-RU');};
+  if(income<=0)return '';
+  if(base<=0)return 'вычеты покрыли весь доход \u2014 налог 0\u00a0\u20bd';
+  var line1=fmt2(income)+' \u2212 '+fmt2(deduction)+' = '+fmt2(base)+'\u00a0\u20bd';
+  var parts=[];
+  function addPart(rate,chunk){
+    if(chunk<=0)return;
+    parts.push(Math.round(rate*100)+'%\u00a0\u00d7\u00a0'+fmt2(chunk)+' = '+fmt2(chunk*rate)+'\u00a0\u20bd');
+  }
+  if(yr>=2025){
+    addPart(0.13,Math.min(base,2400000));
+    if(base>2400000)addPart(0.15,Math.min(base,5000000)-2400000);
+    if(base>5000000)addPart(0.18,Math.min(base,20000000)-5000000);
+    if(base>20000000)addPart(0.20,Math.min(base,50000000)-20000000);
+    if(base>50000000)addPart(0.22,base-50000000);
+  } else {
+    addPart(0.13,Math.min(base,5000000));
+    if(base>5000000)addPart(0.15,base-5000000);
+  }
+  return line1+'<br>'+parts.join('<br>');
+}
+function go(){
+  // Всегда читаем income из поля — защита от сброса глобала при переключении режимов
+  var incVal=pa(document.getElementById('incInp').value);
+  if(incVal>0) income=mode==='month'?incVal*12:incVal;
+  var rate=getRate(income),tax=getTax(income);
+  var rtxts={0.13:'у большинства именно такая',0.15:yr>=2025?'часть дохода по 15%':'доход свыше 5 млн ₽',0.18:'часть дохода по 18%',0.20:'часть дохода по 20%',0.22:'максимальная ставка 22%'};
+  document.getElementById('rPct').textContent=Math.round(rate*100)+'%';
+  document.getElementById('rTxt').textContent=income>0?(rtxts[rate]||''):'введите доход выше';
+  renderScale();
+  // r_tax теперь в r_tax_full (строка ниже)
+  var socLim=yr>=2024?150000:120000,cLim=yr>=2024?110000:50000;
+  // Суммы вычетов с учётом лимитов
+  var socRaw=v('i_med')+v('i_lek')+v('i_edu')+v('i_sp')+v('i_cm');
+  var dS=Math.min(socRaw,socLim)+v('i_me');      // социальные
+  var childrenRaw=0,childrenCapped=0;
+  for(var ci=0;ci<childrenCount;ci++){var cv=v('i_ch_'+ci)||0;childrenRaw+=cv;childrenCapped+=Math.min(cv,cLim);}
+  var dC=childrenCapped;
+  var childExcess=childrenRaw-childrenCapped;
+  var dI=Math.min(v('i_iis'),400000);            // ИИС
+  var dP=Math.min(v('i_h'),2000000)+Math.min(v('i_m'),3000000); // имущественный
+  // Расчёт по п.3 ст.210 НК РФ: вычет уменьшает базу, шкала применяется заново
+  // Порядок: сначала «сгораемые» (соцвычеты), потом переносимые (имущественный)
+  function taxRefund(base,d){
+    var after=Math.max(0,base-d);
+    return getTax(base)-getTax(after);
+  }
+  var base=income;
+  var rI=taxRefund(base,dI); var iisUsed=Math.min(dI,base);  base=Math.max(0,base-dI);
+  var rS=taxRefund(base,dS); var socUsed=Math.min(dS,base); base=Math.max(0,base-dS);
+  var rC=taxRefund(base,dC); var chUsed=Math.min(dC,base);  base=Math.max(0,base-dC);
+  var rP=taxRefund(base,dP); var propUsed=Math.min(dP,base); var propCarry=dP-propUsed;
+  // Остаток базы после всех вычетов (для блока расчёта)
+  var baseAfterAll=Math.max(0,income-dI-dS-dC-dP);
+  var taxAfter=getTax(baseAfterAll);
+  var gross=rP+rS+rC+rI;
+  var total=income>0?Math.min(gross,tax):gross;
+  document.getElementById('r_p').textContent=fmt(rP);
+  document.getElementById('r_s').textContent=fmt(rS);
+  document.getElementById('r_c').textContent=fmt(rC);
+  document.getElementById('r_i').textContent=fmt(rI);
+  document.getElementById('r_t').textContent=fmt(total);
+  // Блок расчёта
+  // Обновляем основной блок результата
+  document.getElementById('r_income_used').textContent=fmt(income);
+  document.getElementById('r_tax_breakdown').innerHTML=income>0?getTaxBreakdownText(income):'';
+  document.getElementById('r_tax_full').textContent=fmt(tax);
+  document.getElementById('r_tax_after').textContent=fmt(taxAfter);
+  var totalDeductionUsed=income-baseAfterAll;
+  var afterBreak=getAfterBreakdownHTML(income,totalDeductionUsed,baseAfterAll);
+  document.getElementById('r_tax_after_breakdown').innerHTML=afterBreak;
+  var w=document.getElementById('wrn');
+  if(income>0&&gross>tax){
+    w.style.display='block';
+    w.textContent='Рассчитанная сумма ('+fmt(gross)+') превышает уплаченный налог. Вернут не больше '+fmt(tax)+'.';
+  } else w.style.display='none';
+  // Блок подсказок: что переносится / что сгорает
+  var ci=document.getElementById('r_carry_info');
+  var tips=[];
+  var nextYr=yr+1;
+  var socLim2=yr>=2024?150000:120000;
+  if(income>0){
+    if(propCarry>0){
+      tips.push({color:'#EAF3DE',border:'#97C459',text:'<b>Имущественный вычет:</b> использовано '+fmt(propUsed)+' в '+yr+' году. Остаток <b>'+fmt(propCarry)+'</b> переносится на '+nextYr+' год автоматически.'});
+    }
+    var iisLost=dI-iisUsed;
+    if(dI>0&&iisLost>0){
+      tips.push({color:'#FAEEDA',border:'#F0C070',text:'<b>ИИС:</b> вычет '+fmt(dI)+' использован частично — не хватает НДФЛ. Неиспользованные <b>'+fmt(iisLost)+'</b> сгорают, не переносятся.'});
+    }
+    var socExcess=socRaw-dS;
+    if(socExcess>0){
+      tips.push({color:'#FAEEDA',border:'#F0C070',text:'<b>Социальные расходы:</b> сумма '+fmt(socRaw)+' превышает лимит '+fmt(socLim2)+' ₽. Лишние <b>'+fmt(socExcess)+'</b> сгорают. Если у второго супруга есть НДФЛ — он или она тоже может заявить вычет на себя, у каждого свой лимит '+fmt(socLim2)+' ₽.'});
+    }
+    var socLost=dS-socUsed;
+    if(socLost>0&&socExcess===0){
+      tips.push({color:'#FAEEDA',border:'#F0C070',text:'<b>Социальные расходы:</b> вычет '+fmt(dS)+' использован частично — не хватает НДФЛ. Неиспользованные <b>'+fmt(socLost)+'</b> сгорают, не переносятся.'});
+    }
+    if(childExcess>0){
+      tips.push({color:'#FAEEDA',border:'#F0C070',text:'<b>Обучение детей:</b> сумма '+fmt(childrenRaw)+' превышает лимит '+fmt(cLim)+' ₽ на ребёнка. Лишние <b>'+fmt(childExcess)+'</b> сгорают, не переносятся.'});
+    }
+    var chLost=dC-chUsed;
+    if(chLost>0){
+      tips.push({color:'#FAEEDA',border:'#F0C070',text:'<b>Обучение детей:</b> вычет '+fmt(dC)+' использован частично — не хватает НДФЛ. Неиспользованные <b>'+fmt(chLost)+'</b> сгорают, не переносятся.'});
+    }
+    if(tips.length>0){
+      ci.style.display='block';
+      ci.innerHTML=tips.map(function(t){return '<div style="background:'+t.color+';border-left:3px solid '+t.border+';padding:.7rem 1rem;margin-bottom:6px;line-height:1.5;border-radius:0 8px 8px 0;">'+t.text+'</div>';}).join('');
+    } else {
+      ci.style.display='none'; ci.innerHTML='';
+    }
+  } else { ci.style.display='none'; ci.innerHTML=''; }
+}
+
+function makeRemoveBtn(i){
+  var btn=document.createElement('button');
+  btn.className='child-rm';
+  btn.title='Удалить';
+  btn.textContent='×';
+  btn.onclick=function(){ removeChild(parseInt(btn.closest('.child-row').id.replace('childRow_',''))); };
+  return btn;
+}
+function addChild(){
+  var idx=childrenCount++;
+  var cont=document.getElementById('childrenContainer');
+  var row=document.createElement('div');
+  row.className='child-row';
+  row.id='childRow_'+idx;
+  var lbl=document.createElement('span');
+  lbl.className='child-lbl';
+  lbl.textContent='Ребёнок '+(idx+1);
+  var wrap=document.createElement('div');
+  wrap.style.cssText='display:flex;align-items:center;gap:6px;';
+  var inp=document.createElement('input');
+  inp.className='amt-input';
+  inp.type='text';
+  inp.id='i_ch_'+idx;
+  inp.placeholder='0 ₽';
+  inp.style.cssText='width:140px;margin-bottom:0;padding:6px 10px;font-size:14px;';
+  inp.oninput=function(){fi(this);go();};
+  wrap.appendChild(inp);
+  if(idx>0) wrap.appendChild(makeRemoveBtn(idx));
+  row.appendChild(lbl);
+  row.appendChild(wrap);
+  cont.appendChild(row);
+  go();
+}
+function removeChild(idx){
+  var row=document.getElementById('childRow_'+idx);
+  if(row) row.remove();
+  childrenCount--;
+  var rows=document.getElementById('childrenContainer').querySelectorAll('.child-row');
+  rows.forEach(function(r,i){
+    r.id='childRow_'+i;
+    var lbl=r.querySelector('.child-lbl');
+    if(lbl) lbl.textContent='Ребёнок '+(i+1);
+    var inp=r.querySelector('input');
+    if(inp) inp.id='i_ch_'+i;
+  });
+  go();
+}
+addChild();
+renderScale();
+go();
+function recalc(){
+  var el=document.getElementById('incInp');
+  onInc(el);
+  var hint=document.getElementById('resultHint');
+  var main=document.getElementById('resultMain');
+  if(!income){
+    hint.textContent='Укажите доход выше, чтобы получить расчёт';
+    hint.style.color='#c0392b';
+    hint.style.display='block';
+    main.style.display='none';
+    document.getElementById('resultBox').scrollIntoView({behavior:'smooth',block:'start'});
+    return;
+  }
+  go();
+  hint.style.display='none';
+  main.style.display='block';
+  document.getElementById('resultBox').scrollIntoView({behavior:'smooth',block:'start'});
+}
+</script>
+</body>
+</html>
